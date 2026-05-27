@@ -1,10 +1,6 @@
-interface ProductCardProps {
-  id: number;
-  category: string;
-  price: number;
-  image: string;
-  rate: number;
-}
+import Image from "next/image";
+import useAddToCart from "../store/useProductStore";
+import type { ProductCardProps } from "../types/productTypes";
 
 export default function ProductCard({
   id,
@@ -12,13 +8,20 @@ export default function ProductCard({
   price,
   image,
   rate,
+  title,
 }: ProductCardProps) {
+  const addProduct = useAddToCart((state) => state.addProduct);
+  const products = useAddToCart((state) => state.products);
+  console.log(products);
   return (
     <div className="flex flex-col bg-white rounded-2xl shadow-md p-4 w-64 gap-3">
-      <img
+      <Image
         src={image}
         alt={category}
         className="w-full h-48 object-contain rounded-xl"
+        width={0}
+        height={0}
+        sizes="100vw"
       />
 
       <div className="flex flex-col gap-1">
@@ -35,6 +38,12 @@ export default function ProductCard({
           </span>
         </div>
       </div>
+      <button
+        className="text-black hover:cursor-pointer"
+        onClick={() => addProduct({ id, title, price, image, category, rate })}
+      >
+        Add Product
+      </button>
     </div>
   );
 }

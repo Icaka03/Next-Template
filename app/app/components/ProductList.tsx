@@ -23,6 +23,7 @@ export default function ProductList() {
             price={item.price}
             image={item.image}
             rate={item.rating.rate}
+            title={item.title}
           />
         );
       })}
